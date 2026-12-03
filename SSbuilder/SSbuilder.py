@@ -2,7 +2,7 @@ try:
     import pyrootutils
     root = pyrootutils.setup_root(
         search_from=__file__,
-        indicator=[".git", "setup.py", "MPDESIGNER_README.md"],
+        indicator=[".git", "setup.py", "README.md"],
         pythonpath=True,
         dotenv=True
     )

@@ -3,7 +3,7 @@
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.9-3776AB.svg?logo=python&logoColor=white)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.2.0%2Bcu118-EE4C2C.svg?logo=pytorch&logoColor=white)](https://pytorch.org/)
-[![Singularity](https://img.shields.io/badge/Container-Singularity%20%2F%20Apptainer-1D4ED8.svg)](MPDESIGNER_README.md)
+[![Singularity](https://img.shields.io/badge/Container-Singularity%20%2F%20Apptainer-1D4ED8.svg)](#1-environment-setup)
 
 This repository provides the official implementation of **MaskPepDesigner (MPD)**, an SE(3)-equivariant sequence–structure co-diffusion foundation model adapted from AlphaFold2-Multimer for the **de novo design of disulfide-constrained masking peptides, linear peptide binders, and head-to-tail macrocycles**, as well as **pocket-guided peptide docking (folding)** and **peptide inverse folding**.
 
@@ -182,11 +182,13 @@ python -m analysis.run_postprocess \
 
 ## Training & Fine-Tuning
 
-### Fine-Tuning on Peptide–Protein Complexes (`CPset`)
-To fine-tune `MaskPepDesigner` from pretrained weights on a curated LMDB peptide–protein dataset:
+### Fine-Tuning from Pretrained Weights
+To fine-tune `MaskPepDesigner` from pretrained weights:
 ```bash
-bash finetune_MPDesigner_peptide.sh \
-    /path/to/cpset_lmdb_dir \
+bash finetune_MPDesigner.sh \
+    /path/to/unifold_db \
+    /path/to/distillation_db \
+    /path/to/esm_db \
     /path/to/save_dir \
     /path/to/pretrained_checkpoint.pt \
     denovo
@@ -223,12 +225,12 @@ MaskPepDesigner/
 ├── run_MPDesigner.py           # Main inference entry point (co-design, folding/docking, inverse folding)
 ├── run_MPDesigner_ss.py        # Inference entry point with integrated SSbuilder disulfide cyclization
 ├── run_postprocess.py          # Parallel batch postprocessing entry point (PDBFixer + Amber + PyRosetta)
-└── finetune_MPDesigner_peptide.sh # Distributed multi-GPU fine-tuning launcher
+├── finetune_MPDesigner.sh      # Distributed multi-GPU fine-tuning launcher
+└── train_MPDesigner.sh         # Distributed multi-GPU pre-training launcher
 ```
 
 ### Additional Documentation
 
-- [Input & Contig Reference (`MPDESIGNER_README.md`)](MPDESIGNER_README.md)
 - [Linear & Head-to-Tail Cyclic Postprocessing Guide (`analysis/README.md`)](analysis/README.md)
 
 ---

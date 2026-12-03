@@ -415,7 +415,7 @@ The json file should be organized as:
     ...
 }.
 The task id `tid` should contain only letters, digits, and `_`.
-The keyword arguments are illustrated in MPDESIGNER_README.md.
+The keyword arguments are illustrated in README.md.
 """
     )
     parser.add_argument(
